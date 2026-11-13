@@ -1,0 +1,93 @@
+Ein Design ist das Satzbild der Rechnung. Es gibt zwei, `helsinki` und `prag`, und die
+Stammdaten wählen eines für alle Rechnungen ihrer Wurzel:
+
+```yaml
+design: prag
+```
+
+Ohne Eintrag gilt `helsinki`. Beide Designs setzen dieselben Pflichtangaben, jede
+[Rechnungsart](Rechnungsarten) und jede [Sprache](Sprachen-und-Währungen); sie
+unterscheiden sich darin, wo etwas steht und wie es aussieht, nicht darin, was dasteht.
+
+Code: die Vorlagen in
+[`templates/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/resources/templates),
+gefüllt vom Renderer in
+[`generate/render/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/generate/render).
+Die Entscheidungen stehen in ADR-0011 (Designs), ADR-0012 (Logo), ADR-0020
+(Folgeseiten), ADR-0022 (Grundlage) und ADR-0024 (Akzentfarbe).
+
+## Nebeneinander
+
+Dieselbe Rechnung,
+[`rechnung.yaml`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/test/resources/rechnung.yaml),
+mit dem Beispiellogo aus [Einrichten](Einrichten#logo):
+
+<table>
+<tr>
+<th>helsinki</th>
+<th>prag</th>
+</tr>
+<tr>
+<td><img src="images/design-helsinki.png" alt="Rechnung R26-042 im Design helsinki mit Logo" width="400"></td>
+<td><img src="images/design-prag.png" alt="Rechnung R26-042 im Design prag mit Logo" width="400"></td>
+</tr>
+</table>
+
+| | helsinki | prag |
+|---|---|---|
+| Schrift | TeX Gyre Heros, 11 pt | Fira Sans, 10 pt |
+| Kopf | Absender oben rechts, Rechnungsnummer und Datum in einem farbigen Balken | „Rechnung“ als Titel oben rechts, darunter Nummer, Datum und Zeitraum als Liste |
+| Positionen | ohne Gitter und ohne Nummer, die Einheit hinter der Menge | als Tabelle mit Linien, Positionsnummer und eigener Spalte für die Einheit |
+| Zahlungsziel | als Datum im Kopf: „Zahlbar ohne Abzug bis …“ | als Satz unter den Summen: „… 14 Tage nach Rechnungsdatum fällig“ |
+| Gruß | Gruß und Name unter dem Schlusssatz | nur der Schlusssatz |
+| Bankverbindung | als eigener Block und in der Fußzeile | in der dreispaltigen Fußzeile |
+| Akzentfarbe | der Titelbalken, wählbar | keine |
+| Logo | oben links, nur auf der ersten Seite | ebenso |
+
+## Akzentfarbe und Logo
+
+helsinki färbt den Titelbalken, ohne Eintrag in `8D313A`. Eine andere Farbe steht als
+sechs Hexadezimalziffern in den Stammdaten, ohne `#`:
+
+```yaml
+akzentfarbe: 31AE34
+```
+
+Ein Logo setzen beide Designs, in derselben Grundhöhe von 12 mm. Ein Faktor, der für
+das eine Design gewählt ist, passt so auch im anderen. Wie eine Logodatei aussieht,
+steht unter [Einrichten](Einrichten#logo).
+
+## Mehrere Seiten
+
+Passen die Positionen nicht auf eine Seite, bricht die Tabelle um. Was dann gilt, gilt
+für beide Designs (ADR-0020):
+
+- **Folgeseiten** tragen einen kurzen Kopf mit Rechnungsnummer, Datum und
+  „Seite 2 von 3“, keinen vollen Briefkopf.
+- **Der Fuß** mit Anschrift, Registergericht, USt-IdNr. und Bankverbindung steht auf
+  jeder Seite. Eine Seite 2, die jemand allein in der Hand hält, gehört so erkennbar
+  zu einer Rechnung und einem Rechnungssteller.
+- **Der Spaltenkopf** der Positionen wiederholt sich auf jeder Seite, und am
+  Seitenende steht „Fortsetzung auf der nächsten Seite“, kein Übertrag.
+- **Der Summenblock** hängt an den letzten Positionen und steht nie allein auf einer
+  Seite.
+
+Ein Beispiel mit 40 Positionen:
+[`viele-positionen.yaml`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/test/resources/viele-positionen.yaml).
+
+## Wenn der Satz etwas meldet
+
+Steht etwas über den Rand seiner Zeile oder Spalte, etwa ein sehr langes Wort in der
+Bezeichnung, folgt dem Ergebnis ein Hinweis mit der Fundstelle aus dem Protokoll von
+LuaLaTeX. Ebenso, wenn LuaLaTeX nach drei Läufen noch einen weiteren verlangt. Das PDF
+ist dann gültig und vollständig, und der Exitcode bleibt 0, aber vor dem Versand gehört
+es angesehen.
+
+Fehlt dagegen Inhalt, weil eine Seite mehr trägt, als das Blatt fasst, oder weil die
+Schrift des Designs ein Zeichen nicht hat, bricht der Satz mit Exitcode 1 ab.
+
+## Ein neues Design
+
+Ein Design ist eine Vorlage, die derselbe Renderer füllt: Der Renderer liefert Werte
+und Makroaufrufe, das Satzbild steht in der Vorlage. Was ein neues Design braucht,
+steht unter [Architektur](Architektur#ein-neues-design).
