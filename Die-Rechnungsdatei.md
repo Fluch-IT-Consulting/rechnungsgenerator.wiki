@@ -50,6 +50,51 @@ rechnungsgenerator erzeuge rechnung.yaml
 Ein voller Kalendermonat steht als „Juli 2026“ auf dem Blatt (§31 Abs. 4 UStDV), jeder
 andere Zeitraum mit beiden Daten, ein einzelner Tag als ein Datum.
 
+## Das PDF erzeugen
+
+```
+rechnungsgenerator erzeuge [OPTIONEN] <rechnung.yaml>
+
+  -s, --stammdaten=<pfad>    Stammdaten des Rechnungsstellers
+                             (ohne Angabe aus der Wurzel über der Rechnung)
+  -o, --ausgabe=<pfad>       Zieldatei
+                             (ohne Angabe neben der Rechnung, mit .pdf)
+  --ueberschreiben           Eine vorhandene Zieldatei ersetzen
+  --arbeitsdateien-behalten  Das .tex und die LaTeX-Hilfsdateien nicht löschen
+  --oeffnen                  Die fertige Rechnung im PDF-Viewer des Systems öffnen
+  --zugferd                  Eine E-Rechnung erzeugen
+  --externe-pdfa-pruefung    Das installierte Programm verapdf prüfen lassen
+```
+
+```
+rechnungsgenerator erzeuge Rechnungen/2026/R26-042.yaml
+```
+
+```
+Rechnungen/2026/R26-042.pdf
+PDF/A-1b: gültig
+```
+
+- **Das Ziel.** Ohne `-o` entsteht das PDF neben der Rechnungsdatei und heißt wie sie,
+  mit `.pdf` statt ihrer Endung, egal aus welchem Verzeichnis man aufruft (ADR-0018).
+  Ein Pfad hinter `-o` gilt wie jeder getippte Pfad ab dem Arbeitsverzeichnis. Die
+  Rechnungsdatei selbst ist nie das Ziel.
+- **Der Überschreibschutz.** Eine vorhandene Zieldatei bleibt ohne `--ueberschreiben`
+  unangetastet, denn sie kann die Rechnung sein, die schon beim Kunden liegt. Der
+  Schalter ist fürs Nachbessern eines Entwurfs. Ein PDF, das die PDF/A-Prüfung nicht
+  besteht, kommt in keinem Fall ans Ziel.
+- **Öffnen.** `--oeffnen` öffnet die gültige Rechnung mit dem Programm, das das System
+  für PDFs eingerichtet hat, `open` auf macOS, `xdg-open` auf Linux. Klappt das nicht,
+  steht ein Hinweis da, und der Exitcode bleibt 0.
+- **Die Arbeitsdateien.** Gesetzt wird in einem eigenen Verzeichnis, das danach
+  verschwindet. Mit `--arbeitsdateien-behalten` bleibt es samt `.tex` liegen, und die
+  Ausgabe nennt es.
+
+Die Stammdaten findet `erzeuge` über der Rechnungsdatei, siehe
+[Einrichten](Einrichten#wie-die-stammdaten-gefunden-werden); `--zugferd` steht unter
+[E-Rechnung](E-Rechnung). Was der Exitcode sagt und wie Meldungen aussehen, steht unter
+[Meldungen](Meldungen). `rechnungsgenerator --version` nennt die Fassung.
+
 ## Der Kopf
 
 | Schlüssel | Pflicht | Bedeutung |
