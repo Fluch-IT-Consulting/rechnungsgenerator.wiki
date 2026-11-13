@@ -20,7 +20,10 @@ Die Entscheidungen stehen in ADR-0011 (Designs), ADR-0012 (Logo), ADR-0020
 
 Dieselbe Rechnung,
 [`rechnung.yaml`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/test/resources/rechnung.yaml),
-mit dem Beispiellogo aus [Einrichten](Einrichten#logo):
+mit dem Beispiellogo aus [Einrichten](Einrichten#logo). Für helsinki stehen seine
+vier Farben in den Tönen der Akzentfarbe `8D313A`: `4A1A20`, `C9606B`, `8D313A` und
+`6B2229` statt der Blautöne. Die Farben eines Logos wählt die Logodatei, nicht das
+Design.
 
 <table>
 <tr>
