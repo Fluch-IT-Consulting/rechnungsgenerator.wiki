@@ -37,11 +37,11 @@ Hinweis: Position 2 (Reisekosten): Menge 0 – die Position steht mit 0.00 auf d
 ```
 
 **Lesefehler.** Lässt sich die Datei gar nicht lesen, kommt keine Prüfung zum Zug, und
-die Meldung nennt die Datei:
+die Meldung nennt die Datei und die Fundstelle:
 
 ```
 Die Datei R26-097.yaml konnte nicht gelesen werden:
-Unbekannte Einheit 'Stunden'. Zulässig sind: Std., Tage, Wochen, Monate, Stück, pauschal, km
+positionen[1].einheit (Zeile 25, Spalte 14): Unbekannte Einheit 'Stunden'. Zulässig sind: Std., Tage, Wochen, Monate, Stück, pauschal, km
 ```
 
 So enden ein Tippfehler im YAML, ein unbekannter Schlüssel, ein leerer Wert, ein Betrag
