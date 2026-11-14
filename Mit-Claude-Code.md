@@ -23,7 +23,8 @@ cd rechnungsgenerator
 ./gradlew installDist
 ```
 
-Die Skripte brauchen `python3` mit PyYAML (`pip3 install pyyaml`).
+Die Skripte brauchen `python3` ab 3.9 mit PyYAML. Fehlt PyYAML, nennt das Skript den
+Befehl, der bei dem Python geht, das gerade läuft.
 
 Wo die Rechnungen liegen, steht nicht im Repository, sondern in der Umgebungsvariablen
 `RECHNUNGEN_DIR`, am besten in `.claude/settings.local.json`, die git nicht

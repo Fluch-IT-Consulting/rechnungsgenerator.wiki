@@ -121,7 +121,7 @@ Nach ADR-0011 braucht ein neues Design:
 ```
 
 Der volle Build braucht TeX Live mit `lualatex`, `pdftotext` aus poppler und
-`python3` mit PyYAML; das Programm `verapdf` ist optional. Er zielt per Toolchain auf
+`python3` ab 3.9 mit PyYAML; das Programm `verapdf` ist optional. Er zielt per Toolchain auf
 JDK 21.
 
 - **Ohne gültiges PDF/A kein grüner Build.** Ein Test, dem ein optionales Programm
