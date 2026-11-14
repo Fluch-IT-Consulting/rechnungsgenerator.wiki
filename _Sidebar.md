@@ -1,4 +1,4 @@
-**[Rechnungsgenerator](Rechnungsgenerator)**
+**[Home](Home)**
 
 **Anwendung**
 - [Einrichten](Einrichten)
