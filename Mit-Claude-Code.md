@@ -8,7 +8,9 @@ Generator: Claude schreibt die YAML, das Programm rechnet, prüft und setzt.
 Code: [`.claude/skills/rechnung/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/.claude/skills/rechnung)
 mit
 [`SKILL.md`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/SKILL.md),
-[`schlussrechnung.md`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/schlussrechnung.md)
+[`schlussrechnung.md`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/schlussrechnung.md),
+der Vorlage
+[`rechnungsnummer-vergabe`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/rechnungsnummer-vergabe)
 und zwei Skripten in
 [`scripts/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/.claude/skills/rechnung/scripts);
 das Kommando in [`skill/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/skill).
@@ -64,6 +66,7 @@ $RECHNUNGEN_DIR/
   .rechnungsgenerator/
     stammdaten.yaml
     logo.tex
+    rechnungsnummer-vergabe           ← nennt die nächste Nummer
   Rechnung_R26-011-beispiel.yaml      ← Quelle
   Rechnung_R26-011-beispiel.pdf       ← Ergebnis
 ```
@@ -90,21 +93,89 @@ arbeitet, ruft vorher `rechnungsgenerator skill entfernen`.
 
 1. **Die Nummer ermitteln**, mit
    [`naechste-nummer.py`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/scripts/naechste-nummer.py),
-   nie durch Zählen. Das Skript durchsucht auch alle Unterordner und liest das Feld
-   `nummer` jeder YAML, damit keine Nummer doppelt vergeben wird. Es zählt im Schema
-   `R{JJ}-{NNN}` und prüft das Ergebnis gegen `rechnungsnummer-muster` aus den
-   Stammdaten.
+   nie durch Zählen. Die Nummer nennt das Vergabeskript der Ablage; wie, steht unten
+   unter [Die Rechnungsnummer](#die-rechnungsnummer).
 2. **Die Angaben sammeln.** Anschrift, Sprache, Währung, Kundennummer und
    Ansprechpartner kommen aus der letzten Rechnung an denselben Kunden. Was sich nicht
    ableiten lässt, fragt Claude nach; erfunden wird nichts. Einen Umrechnungskurs nennt
    es nie aus dem Gedächtnis.
-3. **Die YAML schreiben**, als `Rechnung_{Nummer}-{kunde}.yaml` in der Wurzel.
+3. **Die YAML schreiben**, als `Rechnung_{Nummer}-{kunde}.yaml` in der Wurzel. Zeichen,
+   die in einem Dateinamen stören, werden dabei zu Bindestrichen: Aus `2026/0042` wird
+   `Rechnung_2026-0042-beispiel.yaml`. Im Feld `nummer` steht die Nummer unverändert.
 4. **Das PDF erzeugen** mit `rechnungsgenerator erzeuge`, mit `--zugferd`, wenn eine
    E-Rechnung verlangt ist. Eine vorhandene Datei ersetzt Claude nur, wenn es sie in
    derselben Sitzung selbst erzeugt hat; eine verschickte Rechnung wird storniert,
    nicht überschrieben.
 5. **Vorlegen**: das PDF zeigen und Nummer, Kunde, Zeitraum und Gesamtbetrag in einem
    Satz nennen, dazu jeden Hinweis des Generators.
+
+## Die Rechnungsnummer
+
+Wie die eigenen Nummern aussehen, weiß nur ein kleines Programm in der Ablage, das
+**Vergabeskript** `.rechnungsgenerator/rechnungsnummer-vergabe` (ADR-0031). Es bekommt
+die belegten Nummern und das Rechnungsdatum und nennt die nächste:
+
+```
+printf 'R26-011\nR26-012\n' | .rechnungsgenerator/rechnungsnummer-vergabe 2026-11-16
+R26-013
+```
+
+`naechste-nummer.py` sammelt dafür das Feld `nummer` aus jeder YAML der Ablage, auch in
+Unterordnern; Dateinamen zählen nicht. Bevor es eine Nummer ausgibt, prüft es, dass sie
+nicht schon belegt ist und zu `rechnungsnummer-muster` aus den Stammdaten passt.
+
+### Das Vergabeskript einrichten
+
+Fehlt es, bricht `naechste-nummer.py` ab und nennt die Vorlage. Das gilt auch für eine
+Ablage, die schon Rechnungen hat, einmal nach dem Upgrade auf die Fassung mit dieser
+Vergabe. Claude richtet es dann im Gespräch ein: Es fragt, wie die Nummern aussehen,
+kopiert die Vorlage aus dem Skill und trägt zwei Zeilen ein.
+
+| Nummer | `NUMMERNKREIS` | `FORMAT` |
+|---|---|---|
+| `R26-012` | `r"R%y-(\d{3})"` | `"R%y-{:03d}"` |
+| `2026-0042` | `r"%Y-(\d{4})"` | `"%Y-{:04d}"` |
+| `2026-07-002` | `r"%Y-%m-(\d{3})"` | `"%Y-%m-{:03d}"` |
+| `RE-1042` | `r"RE-(\d{4})"` | `"RE-{:04d}"` |
+| `0008/2026` | `r"(\d{4})/%Y"` | `"{:04d}/%Y"` |
+
+`%y`, `%Y` und `%m` stehen für Jahr und Monat des Rechnungsdatums und bestimmen damit
+den Nummernkreis. Die Klammer in `NUMMERNKREIS` ist der Zähler; vergeben wird der
+höchste plus eins, Lücken bleiben. Widersprechen sich die zwei Zeilen oder ist der
+Nummernkreis voll, etwa nach `R26-999`, bricht die Vorlage ab. Ohne Claude Code geht
+dasselbe mit `cp` und einem Editor:
+
+```
+cp ~/.claude/skills/rechnung/rechnungsnummer-vergabe "$RECHNUNGEN_DIR/.rechnungsgenerator/"
+```
+
+Ein `rechnungsnummer-muster` für die Stammdaten schlägt Claude gleich mit vor und trägt
+es erst nach einem Ja ein. Die Kopie in der Ablage ändert kein Upgrade.
+
+Wer seine Nummern aus einem anderen Programm bezieht, schreibt sein eigenes
+Vergabeskript, in jeder Sprache: ausführbar, die belegten Nummern auf stdin, das
+Rechnungsdatum als `JJJJ-MM-TT` im Argument, die Nummer als einzige Zeile auf stdout.
+Derselbe Aufruf muss dieselbe Nummer ergeben.
+
+### Die erste Nummer eines Nummernkreises
+
+Gibt es im Nummernkreis des Rechnungsdatums noch keine YAML-Rechnung, ist die Nummer
+nur ein **Vorschlag**: `naechste-nummer.py` nennt ihn und endet mit dem Code 3. Dort
+können Rechnungen aus der Zeit vor dem Generator liegen, die es nicht sieht. Claude
+fragt deshalb, ob es in diesem Jahr (oder Monat) schon Rechnungen aus einem anderen
+Programm gibt, und nimmt die Nummer erst mit der Antwort:
+
+```
+naechste-nummer.py "$RECHNUNGEN_DIR" --rechnungsdatum 2027-01-11
+Im Nummernkreis dieses Datums gibt es noch keine Rechnung. Vorschlag: R27-001
+
+naechste-nummer.py "$RECHNUNGEN_DIR" --rechnungsdatum 2027-01-11 --rechnungsnummer R27-001
+R27-001
+```
+
+Das kommt einmal je Nummernkreis vor: am Jahresanfang, bei einer rückdatierten Rechnung
+und bei der ersten Rechnung überhaupt. Danach zählt die Vergabe von der bestätigten
+Nummer aus weiter.
 
 ## Abschläge und Schlussrechnung
 

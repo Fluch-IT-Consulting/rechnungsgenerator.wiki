@@ -43,6 +43,10 @@ Rechnungen/
     R26-009.pdf
 ```
 
+Wer mit dem Skill für Claude Code arbeitet, hat im Ordner dazu das Vergabeskript
+`rechnungsnummer-vergabe`, das die nächste Rechnungsnummer nennt; siehe
+[Mit Claude Code](Mit-Claude-Code#die-rechnungsnummer). Der Generator liest es nie.
+
 ## Wie die Stammdaten gefunden werden
 
 `erzeuge` sucht ab dem Verzeichnis der **Rechnungsdatei** den Pfad hinauf nach

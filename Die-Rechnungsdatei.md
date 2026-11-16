@@ -254,7 +254,7 @@ rechnungsnummer-muster: 'R\d{2}-\d{3}'
 Mehrere Nummernkreise stehen als Alternative darin: `(R|G)\d{2}-\d{3}`. Passt eine
 Nummer nicht, bricht der Lauf ab (`RECHNUNGSNUMMER_PASST_NICHT`). Ob eine Nummer schon
 vergeben ist, prüft der Generator nicht: Er liest beim Erzeugen eine einzige Datei. Die
-nächste freie Nummer nennt der Skill, siehe [Mit Claude Code](Mit-Claude-Code).
+nächste freie Nummer nennt der Skill, siehe [Mit Claude Code](Mit-Claude-Code#die-rechnungsnummer).
 
 ## Schreibweisen
 
