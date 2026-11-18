@@ -206,6 +206,9 @@ definierter Name bricht laut ab. Fehlt die Datei oder hat sie eine andere Endung
 Wer das Logo austauscht und eine alte Rechnung neu setzt, bekommt das neue Logo, wie
 bei einer geänderten Anschrift. Die gültige Rechnung ist das archivierte PDF.
 
+Aus einem Bild des Logos legt Claude Code die Datei an, siehe
+[Mit Claude Code](Mit-Claude-Code#ein-logo-aus-einem-bild).
+
 ## Weiter
 
 Mit den Stammdaten steht alles für die erste Rechnung bereit:

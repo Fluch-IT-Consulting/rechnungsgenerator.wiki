@@ -9,6 +9,7 @@ Code: [`.claude/skills/rechnung/`](https://github.com/Fluch-IT-Consulting/rechnu
 mit
 [`SKILL.md`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/SKILL.md),
 [`schlussrechnung.md`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/schlussrechnung.md),
+[`logo.md`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/logo.md),
 der Vorlage
 [`rechnungsnummer-vergabe`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/rechnungsnummer-vergabe)
 und zwei Skripten in
@@ -196,6 +197,20 @@ Den `abschlaege`-Block schreibt danach `rechnungsgenerator abschlaege`, nicht Cl
 (ADR-0003). Den Tag der Vereinnahmung je Abschlag fragt Claude nach. Wie das im
 Einzelnen läuft, steht unter [Rechnungsarten](Rechnungsarten#schlussrechnung).
 
+## Ein Logo aus einem Bild
+
+Ein Logo ist eine TikZ-Zeichnung, keine Bilddatei (siehe [Einrichten](Einrichten#logo)).
+Gibt man Claude ein Bild des Logos, eine PNG-, PDF- oder SVG-Datei oder einen
+Screenshot, zeichnet es das Logo in TikZ nach; wie, steht in
+[`logo.md`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/.claude/skills/rechnung/logo.md).
+Aus einer SVG übernimmt es die Pfade unmittelbar.
+
+Geprüft wird mit einer Kopie der Stammdaten: Claude setzt eine vorhandene Rechnung
+in ein temporäres Verzeichnis und zeigt die erste Seite. Erst mit Zustimmung kommt
+das Logo nach `.rechnungsgenerator/` und in die Stammdaten. Eine Nachzeichnung bleibt
+eine Annäherung, etwa wenn es die Schrift des Logos in TeX Live nicht gibt; das sagt
+Claude dazu.
+
 ## Was der Skill nicht kann
 
 Diese Fälle spricht Claude an, statt etwas Falsches zu bauen:
@@ -211,5 +226,6 @@ Diese Fälle spricht Claude an, statt etwas Falsches zu bauen:
 ## Unter Test
 
 Die YAML-Beispiele des Skills und seine Skripte stehen unter Test: `SkillExamplesTest`
-rechnet jedes Beispiel aus `SKILL.md` und `schlussrechnung.md` durch, und der Build ruft die Skripte auf. Wer den
+rechnet jedes Beispiel aus `SKILL.md` und `schlussrechnung.md` durch, `ToolchainIntegrationTest`
+setzt das Beispiellogo aus `logo.md` in jedem Design, und der Build ruft die Skripte auf. Wer den
 Skill ändert, baut danach.
