@@ -245,7 +245,7 @@ dafür muss mindestens ein Buchstabe, eine Ziffer, ein Punkt, Unter- oder Bindes
 Welche Nummern darüber hinaus gültig sind, weiß nur der Rechnungssteller; UStAE 14.5
 Abs. 10 erlaubt Ziffern und Buchstaben und verlangt keine lückenlose Folge. Die
 Stammdaten dürfen deshalb ein Muster tragen, das die ganze Nummer überdeckt
-(ADR-0005):
+(ADR-0045):
 
 ```yaml
 rechnungsnummer-muster: 'R\d{2}-\d{3}'

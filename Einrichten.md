@@ -121,7 +121,7 @@ Null.
 | `registergericht`, `handelsregister-nummer` | keine | nur zusammen, siehe unten |
 | `geschaeftsfuehrer` | keiner | für Kapitalgesellschaften nach §35a GmbHG |
 | `zahlungsziel-tage` | `14` | Tage bis zur Fälligkeit; eine Rechnung darf mit `zahlungsziel-tage` abweichen |
-| `rechnungsnummer-muster` | keines | ein regulärer Ausdruck, dem jede Rechnungsnummer genügen muss (ADR-0005), siehe [Die Rechnungsdatei](Die-Rechnungsdatei#die-rechnungsnummer) |
+| `rechnungsnummer-muster` | keines | ein regulärer Ausdruck, dem jede Rechnungsnummer genügen muss (ADR-0045), siehe [Die Rechnungsdatei](Die-Rechnungsdatei#die-rechnungsnummer) |
 | `design` | `helsinki` | das Satzbild, `helsinki` oder `prag`, siehe [Designs](Designs) |
 | `akzentfarbe` | `8D313A` | die Farbe des Titelbalkens in helsinki, siehe [unten](#akzentfarbe) |
 | `logo` | keines | ein Logo als TikZ-Fragment, siehe [unten](#logo) |
