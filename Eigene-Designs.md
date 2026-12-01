@@ -14,7 +14,7 @@ und
 [`DesignFolder`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/render/DesignFolder.kt),
 die Prüfung der Pflichtangaben in
 [`pdf/sheet/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/sheet).
-Die Entscheidungen stehen in ADR-0036, das ADR-0011 in diesem Punkt ablöst.
+Die Entscheidungen stehen in ADR-0036.
 
 ## Anlegen
 

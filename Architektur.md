@@ -83,7 +83,7 @@ Rechnungsart oder Sprache muss so überall entscheiden, wo es auf sie ankommt
 ## Satz
 
 - **Der Renderer liefert Werte und Makroaufrufe, das Satzbild steht in der Vorlage**
-  (ADR-0011, ADR-0017). Jedes Design ist ein Ordner unter
+  (ADR-0041, ADR-0017). Jedes Design ist ein Ordner unter
   [`src/main/resources/designs/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/resources/designs):
   `design.yaml`, `vorlage.tex` und je Sprache eine Sprachdatei. Die gemeinsame
   `grundlage.sty` liegt in [`templates/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/resources/templates).
@@ -97,7 +97,7 @@ Rechnungsart oder Sprache muss so überall entscheiden, wo es auf sie ankommt
 
 ### Ein neues Design
 
-Nach ADR-0011 braucht ein neues eingebautes Design einen Ordner unter `designs/` (#621)
+Nach ADR-0041 braucht ein neues eingebautes Design einen Ordner unter `designs/` (#621)
 mit
 
 1. einer `vorlage.tex`, die die Grundlage und `\input{sprache}` lädt und die Folgeseiten

@@ -16,7 +16,7 @@ mit `design.yaml` (Sprachen und die Wörter, an denen die Pflichtangaben-Prüfun
 Lücken erkennt), `vorlage.tex` und je Sprache einer Sprachdatei,
 gefüllt vom Renderer in
 [`pdf/render/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/render).
-Die Entscheidungen stehen in ADR-0011 (Designs), ADR-0012 (Logo), ADR-0039
+Die Entscheidungen stehen in ADR-0041 (Designs), ADR-0012 (Logo), ADR-0039
 (Folgeseiten), ADR-0040 (Protokoll des Satzes), ADR-0022 (Grundlage) und ADR-0024
 (Akzentfarbe).
 
