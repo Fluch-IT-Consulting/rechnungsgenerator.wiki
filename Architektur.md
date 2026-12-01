@@ -44,8 +44,12 @@ rechnung.yaml + stammdaten.yaml
 ```
 Main.kt           Einstieg; übersetzt die Fachfehler aller Kommandos
 generate/         erzeuge
+design/           design pruefen
+pdf/              die Strecke von der AcceptedInvoice zum geprüften PDF;
+                  ihr Eingang InvoicePdf
   render/         LaTeX aus der AcceptedInvoice
   einvoice/       XML der E-Rechnung (CiiWriter)
+  sheet/          das gesetzte PDF zurückgelesen; das Pflichtangaben-Netz
   typesetting/    Satz und Einbetten hinter der Naht Typesetter
 prepayments/      abschlaege
 setup/            einrichten – kennt aus dem Kern nur model
@@ -57,8 +61,9 @@ core/             accepted → rules → calculation → model → localization 
                   Blätter ohne Projektimporte: text, serialization
 ```
 
-Ein Kommando importiert aus seinem Paket, dem Rand und dem Kern. Der Rand ist nach Art
-geschnitten, nicht nach Verbraucher (ADR-0029). Welche Importe erlaubt sind, hält
+Ein Kommando importiert aus seinem Paket, der Strecke `pdf`, dem Rand und dem Kern, nie
+aus einem anderen Kommando. Rand und Strecke sind nach Art geschnitten, nicht nach
+Verbraucher (ADR-0029). Welche Importe erlaubt sind, hält
 `PackageStructureTest` fest; ein neues Paket kommt in seine Tabelle.
 
 Ein Unterkommando gibt es je Art von Ergebnis, nicht einen Schalter, der die Ausgabe
@@ -130,7 +135,7 @@ JDK 21.
   [`src/test/resources`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/test/resources)
   in jedem Design zu echten PDFs, liest ihren Text mit `pdftotext` und prüft die
   Pflichtangaben jeder Rechnungsart. Es steht in vier Klassen in
-  `generate/typesetting` (Test).
+  `pdf/typesetting` (Test).
 - **Vergleichsdateien** halten fest, was entstehen soll: `*-erwartet.tex` und
   `*-inhalt.tex` für den Satz, `*-erwartet.xml` für die E-Rechnung. Wird eine rot, ist
   das eine Frage und keine Aufgabe: erst klären, ob die Änderung gewollt ist, dann die

@@ -3,9 +3,9 @@ EXTENDED: ein PDF/A-3u, das die Rechnung zusätzlich als XML trägt. Das Blatt s
 wie ohne den Schalter. Das Kommando `xml` liest dieses XML wieder aus, aus eigenen
 E-Rechnungen und aus fremden.
 
-Code: [`CiiWriter`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/generate/einvoice/CiiWriter.kt)
+Code: [`CiiWriter`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/einvoice/CiiWriter.kt)
 schreibt das XML, das Einbetten liegt in
-[`generate/typesetting/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/generate/typesetting),
+[`pdf/typesetting/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/typesetting),
 das Kommando `xml` in
 [`xml/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/xml).
 Die Entscheidungen stehen in ADR-0002, ADR-0034 und ADR-0035.
