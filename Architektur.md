@@ -97,15 +97,25 @@ Rechnungsart oder Sprache muss so überall entscheiden, wo es auf sie ankommt
 
 ### Ein neues Design
 
-Nach ADR-0011 braucht ein neues Design:
+Nach ADR-0011 braucht ein neues eingebautes Design einen Ordner unter `designs/` (#621)
+mit
 
-1. eine Vorlage, die die Grundlage und `\input{sprache}` lädt und die Folgeseiten selbst
-   setzt (ADR-0020);
-2. je Sprache eine Sprachdatei mit allen `\wort…`, jedem `\zeichen…` und `\eurobetrag`
-   (ADR-0037, ADR-0026, ADR-0027);
-3. einen Eintrag in `Design`;
-4. je Sprache einen Volltext als Vergleichsdatei;
-5. einen Eintrag in `PflichtangabenRun.designs`, damit das Pflichtangaben-Netz es setzt.
+1. einer `vorlage.tex`, die die Grundlage und `\input{sprache}` lädt und die Folgeseiten
+   selbst setzt (ADR-0020);
+2. je Sprache einer Sprachdatei wie `en-gb.tex` mit allen `\wort…`, jedem `\zeichen…`
+   und `\eurobetrag` (ADR-0037, ADR-0026, ADR-0027);
+3. einer `design.yaml` mit `vertrag`, `sprachen`, `waehrungen` und unter `pruefung` den
+   Wörtern, an denen das Pflichtangaben-Netz eine Lücke erkennt (ADR-0036);
+
+dazu
+
+4. einen Eintrag in `Design.BUILT_IN`;
+5. je Sprache einen Volltext als Vergleichsdatei;
+6. einen Eintrag mit den Seitenzahlen in `PflichtangabenRun.designs`, damit das
+   Pflichtangaben-Netz es setzt.
+
+Ein eigenes Design neben den Stammdaten braucht nur den Ordner; siehe
+[Eigene Designs](Eigene-Designs).
 
 ### Eine neue Sprache oder Währung
 
