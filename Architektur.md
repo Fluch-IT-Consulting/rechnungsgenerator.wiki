@@ -119,11 +119,17 @@ Ein eigenes Design neben den Stammdaten braucht nur den Ordner; siehe
 
 ### Eine neue Sprache oder Währung
 
-- **Sprache** (ADR-0037): ein Wortlaut in jedem `when` über `Language` und je Design eine
-  Sprachdatei. Deutsch bleibt, was sich an den Rechnungssteller richtet: Befunde,
+- **Sprache** (ADR-0037): ein Wortlaut in jedem `when` über `Language`, je Design eine
+  Sprachdatei und in seiner `design.yaml` ein Eintrag unter `sprachen` und die Wörter
+  unter `pruefung`. Deutsch bleibt, was sich an den Rechnungssteller richtet: Befunde,
   Meldungen, YAML-Schlüssel und -Werte.
-- **Währung** (ADR-0026): ein Eintrag in `Currency` und ein `\zeichen…` in jeder
-  Sprachdatei jedes Designs.
+- **Währung** (ADR-0026): ein Eintrag in `Currency`, ein `\zeichen…` in jeder
+  Sprachdatei jedes Designs und ein Eintrag unter `waehrungen` in seiner `design.yaml`.
+
+Beides ändert den Vertrag der Designs (#622), und `DesignContractTest` wird rot. Dann
+steigt `DesignContractVersions.CURRENT`, der neue Abdruck kommt unter
+`src/main/resources/vertrag/<Version>.txt`, und `vertrag` in jeder `design.yaml` zieht
+nach. Frühere Abdrücke bleiben, wie sie sind.
 
 ## Bauen und testen
 
