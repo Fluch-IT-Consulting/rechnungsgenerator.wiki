@@ -8,7 +8,7 @@ schreibt das XML, das Einbetten liegt in
 [`generate/typesetting/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/generate/typesetting),
 das Kommando `xml` in
 [`xml/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/xml).
-Die Entscheidungen stehen in ADR-0002 und ADR-0023.
+Die Entscheidungen stehen in ADR-0002, ADR-0034 und ADR-0035.
 
 ## Eine E-Rechnung erzeugen
 
