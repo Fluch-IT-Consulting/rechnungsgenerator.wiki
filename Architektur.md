@@ -78,10 +78,10 @@ Rechnungsart oder Sprache muss so überall entscheiden, wo es auf sie ankommt
 ## Satz
 
 - **Der Renderer liefert Werte und Makroaufrufe, das Satzbild steht in der Vorlage**
-  (ADR-0011, ADR-0017). Die Vorlagen liegen in
-  [`src/main/resources/templates/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/resources/templates):
-  je Design eine Vorlage, je Design und Sprache eine Sprachdatei, und die gemeinsame
-  `grundlage.sty`.
+  (ADR-0011, ADR-0017). Jedes Design ist ein Ordner unter
+  [`src/main/resources/designs/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/resources/designs):
+  `design.yaml`, `vorlage.tex` und je Sprache eine Sprachdatei. Die gemeinsame
+  `grundlage.sty` liegt in [`templates/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/resources/templates).
 - **In `grundlage.sty` gehört nur, was in einem anderen Design falsch wäre**, nicht was
   nur anders wäre (ADR-0022).
 - **Zahlen** kommen als `\betrag{8337.50}`, die Schreibweise wählt die Sprachdatei
