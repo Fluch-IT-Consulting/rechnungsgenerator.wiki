@@ -1,0 +1,124 @@
+Neben `helsinki` und `prag` kann eine Wurzel eigene Designs haben. Ein eigenes Design
+entsteht als Kopie eines vorhandenen und gehört danach ganz dir: Es wächst nicht mit
+seinem Vorbild mit.
+
+> **Experimentell.** Eigene Designs stehen auf Vertrag 0. Jede neue Fassung des
+> Programms darf sie brechen. Dann lehnt `erzeuge` das Design ab und nennt, was sich
+> seit seiner Version geändert hat.
+
+Code: die Kommandos in
+[`design/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/design),
+das Laden in
+[`OwnDesigns`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/core/model/OwnDesigns.kt)
+und
+[`DesignFolder`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/render/DesignFolder.kt),
+die Prüfung der Pflichtangaben in
+[`pdf/sheet/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/sheet).
+Die Entscheidungen stehen in ADR-0036, das ADR-0011 in diesem Punkt ablöst.
+
+## Anlegen
+
+```bash
+rechnungsgenerator design neu mein-design --von prag
+```
+
+Das legt `.rechnungsgenerator/designs/mein-design/` neben den Stammdaten an, als
+Kopie von prag. Ohne `--von` ist helsinki das Vorbild; es kann auch ein eigenes
+Design sein. Der Name besteht aus Kleinbuchstaben, Ziffern, `-` und `_`. Der Name
+eines eingebauten Designs ist vergeben, und einen Ordner, den es schon gibt, ersetzt
+das Kommando nicht.
+
+Gewählt wird das Design wie die eingebauten, in den Stammdaten:
+
+```yaml
+design: mein-design
+```
+
+Heißt ein eigenes Design wie ein eingebautes, gilt das eingebaute. Das eigene wird
+dann nicht geladen, und `erzeuge` warnt auf stderr.
+
+## Was im Ordner liegt
+
+```
+.rechnungsgenerator/
+  stammdaten.yaml
+  designs/
+    mein-design/
+      design.yaml     das Manifest
+      vorlage.tex     das Satzbild
+      de-de.tex       je Sprache eine Sprachdatei
+      en-gb.tex
+      en-us.tex
+      dateien/        optional: Schriften, TikZ-Fragmente
+```
+
+Die Vorlage füllt derselbe Renderer wie bei den eingebauten Designs, mit denselben
+Werten und Makros. Was eine Vorlage braucht, steht unter
+[Architektur](Architektur#ein-neues-design). Die Dateien unter `dateien/` liegen beim
+Satz neben der Vorlage. `grundlage.sty`, `sprache.tex` und `logo.*` sind vergeben,
+denn diese Namen belegt der Satz selbst.
+
+Das Manifest `design.yaml` sagt, was die Vorlage nicht verrät:
+
+```yaml
+vertrag: 0
+sprachen: [de-DE, en-GB, en-US]
+waehrungen: [EUR, USD]
+pruefung:
+  zahlungsfrist-vor-schlusssatz: true
+  woerter:
+    de-DE:
+      faelligkeit: Die Zahlung ist
+      rabatt: Rabatt
+      fortsetzung: Fortsetzung auf der nächsten Seite
+      seitenzahl: Seite <<SEITE>> von <<SEITEN>>
+      einzelpreis: Einzelpreis
+```
+
+- **`vertrag`** ist die Version des Vertrags, für die das Design geschrieben ist.
+- **`sprachen`** nennt, wofür es eine Sprachdatei gibt. Eine Rechnung in einer
+  anderen Sprache lehnt `erzeuge` ab.
+- **`waehrungen`** nennt, wofür jede Sprachdatei ein Zeichen setzt. Eine Rechnung in
+  einer anderen Währung lehnt `WAEHRUNG_NICHT_IM_DESIGN` ab.
+- **`pruefung`** nennt die Beschriftungen, an denen die Prüfung erkennt, dass eine
+  Pflichtangabe fehlt. Sie stehen so da, wie der Text aus dem PDF zurückkommt:
+  Versalien als Versalien.
+
+## Zeigen
+
+```bash
+rechnungsgenerator design liste
+```
+
+zeigt die eingebauten Designs und die eigenen, je mit Sprachen und Währungen. Kann
+ein eigenes nicht geladen werden, sagt seine Zeile warum, etwa ein Fehler im Manifest.
+
+## Prüfen
+
+Ein eigenes Design wird dreimal geprüft:
+
+1. **Beim Laden**: Fehlt der Vorlage ein Makro oder ein Platzhalter, oder der
+   Sprachdatei ein Wort, ist das ein Eingabefehler mit Datei und Zeile.
+2. **Bei jedem `erzeuge`**: Das fertige PDF wird zurückgelesen und auf die
+   Pflichtangaben dieser Rechnung geprüft. Fehlt eine, etwa weil die Vorlage sie
+   weiß auf weiß setzt, kommt das PDF nicht ans Ziel, wie bei ungültigem PDF/A. Die
+   Meldung nennt jede Lücke.
+3. **Vollständig** mit
+
+   ```bash
+   rechnungsgenerator design pruefen mein-design
+   ```
+
+   Das setzt elf mitgelieferte Beispielrechnungen im Design, jede Rechnungsart, mit
+   Skonto, über mehrere Seiten, in jeder Sprache und Währung des Designs, je als
+   PDF/A-1b und als E-Rechnung. Rechnungssteller ist eine erfundene Firma. Je
+   Beispiel steht eine Zeile auf stdout, die Befunde stehen gesammelt auf stderr.
+
+LuaLaTeX läuft dabei ohne Shell-Escape: Eine Vorlage kann kein Programm aufrufen.
+
+## Nach einem Update
+
+Ändert eine neue Fassung, was ein Design voraussetzen darf, steigt die Version des
+Vertrags. `erzeuge` lehnt ein Design mit älterem `vertrag` dann ab und listet, was
+sich geändert hat. Nachgezogen wird von Hand: die Vorlage anpassen, `vertrag`
+anheben, mit `design pruefen` prüfen.

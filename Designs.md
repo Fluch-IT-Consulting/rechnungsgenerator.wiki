@@ -1,5 +1,6 @@
 Ein Design ist das Satzbild der Rechnung. Es gibt zwei, `helsinki` und `prag`, und die
-Stammdaten wählen eines für alle Rechnungen ihrer Wurzel:
+Stammdaten wählen eines für alle Rechnungen ihrer Wurzel. Daneben kann eine Wurzel
+[eigene Designs](Eigene-Designs) haben, noch experimentell.
 
 ```yaml
 design: prag

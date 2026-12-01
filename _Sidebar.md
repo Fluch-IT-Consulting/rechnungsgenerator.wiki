@@ -8,6 +8,7 @@
 - [Sprachen und Währungen](Sprachen-und-Währungen)
 - [E-Rechnung](E-Rechnung)
 - [Designs](Designs)
+- [Eigene Designs](Eigene-Designs)
 - [Meldungen](Meldungen)
 - [Mit Claude Code](Mit-Claude-Code)
 
