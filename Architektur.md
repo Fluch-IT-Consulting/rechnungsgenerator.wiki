@@ -123,8 +123,10 @@ Ein eigenes Design neben den Stammdaten braucht nur den Ordner; siehe
   Sprachdatei und in seiner `design.yaml` ein Eintrag unter `sprachen` und die Wörter
   unter `pruefung`. Deutsch bleibt, was sich an den Rechnungssteller richtet: Befunde,
   Meldungen, YAML-Schlüssel und -Werte.
-- **Währung** (ADR-0026): ein Eintrag in `Currency`, ein `\zeichen…` in jeder
-  Sprachdatei jedes Designs und ein Eintrag unter `waehrungen` in seiner `design.yaml`.
+- **Währung** (ADR-0026): ein Eintrag in `Currency`. Ein Design, das sie setzt, nennt
+  sie unter `waehrungen` in seiner `design.yaml` und hat ein `\zeichen…` in jeder
+  Sprachdatei. Jedes andere Design lehnt eine Rechnung in ihr ab
+  (`WAEHRUNG_NICHT_IM_DESIGN`, #625).
 
 Beides ändert den Vertrag der Designs (#622), und `DesignContractTest` wird rot. Dann
 steigt `DesignContractVersions.CURRENT`, der neue Abdruck kommt unter
