@@ -78,7 +78,7 @@ Meldung steht unter [Meldungen](Meldungen).
 
 Ein `when` über `InvoiceKind`, `InvoiceType` oder `Language` hat kein `else`: Eine neue
 Rechnungsart oder Sprache muss so überall entscheiden, wo es auf sie ankommt
-(ADR-0008, ADR-0009, ADR-0025).
+(ADR-0008, ADR-0009, ADR-0037).
 
 ## Satz
 
@@ -102,14 +102,14 @@ Nach ADR-0011 braucht ein neues Design:
 1. eine Vorlage, die die Grundlage und `\input{sprache}` lädt und die Folgeseiten selbst
    setzt (ADR-0020);
 2. je Sprache eine Sprachdatei mit allen `\wort…`, jedem `\zeichen…` und `\eurobetrag`
-   (ADR-0025 bis ADR-0027);
+   (ADR-0037, ADR-0026, ADR-0027);
 3. einen Eintrag in `Design`;
 4. je Sprache einen Volltext als Vergleichsdatei;
 5. einen Eintrag in `PflichtangabenRun.designs`, damit das Pflichtangaben-Netz es setzt.
 
 ### Eine neue Sprache oder Währung
 
-- **Sprache** (ADR-0025): ein Wortlaut in jedem `when` über `Language` und je Design eine
+- **Sprache** (ADR-0037): ein Wortlaut in jedem `when` über `Language` und je Design eine
   Sprachdatei. Deutsch bleibt, was sich an den Rechnungssteller richtet: Befunde,
   Meldungen, YAML-Schlüssel und -Werte.
 - **Währung** (ADR-0026): ein Eintrag in `Currency` und ein `\zeichen…` in jeder
