@@ -16,8 +16,9 @@ mit `design.yaml` (Sprachen und die Wörter, an denen die Pflichtangaben-Prüfun
 Lücken erkennt), `vorlage.tex` und je Sprache einer Sprachdatei,
 gefüllt vom Renderer in
 [`pdf/render/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/render).
-Die Entscheidungen stehen in ADR-0011 (Designs), ADR-0012 (Logo), ADR-0020
-(Folgeseiten), ADR-0022 (Grundlage) und ADR-0024 (Akzentfarbe).
+Die Entscheidungen stehen in ADR-0011 (Designs), ADR-0012 (Logo), ADR-0039
+(Folgeseiten), ADR-0040 (Protokoll des Satzes), ADR-0022 (Grundlage) und ADR-0024
+(Akzentfarbe).
 
 ## Nebeneinander
 
@@ -66,7 +67,7 @@ steht unter [Einrichten](Einrichten#logo).
 ## Mehrere Seiten
 
 Passen die Positionen nicht auf eine Seite, bricht die Tabelle um. Was dann gilt, gilt
-für beide Designs (ADR-0020):
+für beide Designs (ADR-0039):
 
 - **Folgeseiten** tragen einen kurzen Kopf mit Rechnungsnummer, Datum und
   „Seite 2 von 3“, keinen vollen Briefkopf.
@@ -90,7 +91,7 @@ ist dann gültig und vollständig, und der Exitcode bleibt 0, aber vor dem Versa
 es angesehen.
 
 Fehlt dagegen Inhalt, weil eine Seite mehr trägt, als das Blatt fasst, oder weil die
-Schrift des Designs ein Zeichen nicht hat, bricht der Satz mit Exitcode 1 ab.
+Schrift des Designs ein Zeichen nicht hat, bricht der Satz mit Exitcode 1 ab (ADR-0040).
 
 ## Ein neues Design
 

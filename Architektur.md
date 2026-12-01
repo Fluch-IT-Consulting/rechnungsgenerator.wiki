@@ -101,7 +101,7 @@ Nach ADR-0011 braucht ein neues eingebautes Design einen Ordner unter `designs/`
 mit
 
 1. einer `vorlage.tex`, die die Grundlage und `\input{sprache}` lädt und die Folgeseiten
-   selbst setzt (ADR-0020);
+   selbst setzt (ADR-0039);
 2. je Sprache einer Sprachdatei wie `en-gb.tex` mit allen `\wort…`, jedem `\zeichen…`
    und `\eurobetrag` (ADR-0037, ADR-0038, ADR-0027);
 3. einer `design.yaml` mit `vertrag`, `sprachen`, `waehrungen` und unter `pruefung` den
