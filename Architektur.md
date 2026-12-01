@@ -133,7 +133,7 @@ JDK 21.
   fehlt, gilt als übersprungen, nie als bestanden.
 - **Das Pflichtangaben-Netz** setzt die Beispiele aus
   [`src/test/resources`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/test/resources)
-  in jedem Design zu echten PDFs, liest ihren Text mit `pdftotext` und prüft die
+  in jedem Design zu echten PDFs, liest ihren Text mit PDFBox und prüft die
   Pflichtangaben jeder Rechnungsart. Es steht in vier Klassen in
   `pdf/typesetting` (Test).
 - **Vergleichsdateien** halten fest, was entstehen soll: `*-erwartet.tex` und
