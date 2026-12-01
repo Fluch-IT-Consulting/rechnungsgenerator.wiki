@@ -7,7 +7,7 @@ Code: [`Language`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blo
 [`CurrencyRules`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/core/rules/CurrencyRules.kt)
 und die Sprachdateien der Designs in
 [`designs/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/resources/designs), je Design und Sprache eine wie `designs/prag/en-gb.tex`.
-Die Entscheidungen stehen in ADR-0037 (Sprache), ADR-0026 (Währung) und ADR-0027
+Die Entscheidungen stehen in ADR-0037 (Sprache), ADR-0038 (Währung) und ADR-0027
 (Umrechnung).
 
 ## Sprachen

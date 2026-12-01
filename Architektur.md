@@ -103,7 +103,7 @@ mit
 1. einer `vorlage.tex`, die die Grundlage und `\input{sprache}` lädt und die Folgeseiten
    selbst setzt (ADR-0020);
 2. je Sprache einer Sprachdatei wie `en-gb.tex` mit allen `\wort…`, jedem `\zeichen…`
-   und `\eurobetrag` (ADR-0037, ADR-0026, ADR-0027);
+   und `\eurobetrag` (ADR-0037, ADR-0038, ADR-0027);
 3. einer `design.yaml` mit `vertrag`, `sprachen`, `waehrungen` und unter `pruefung` den
    Wörtern, an denen das Pflichtangaben-Netz eine Lücke erkennt (ADR-0036);
 
@@ -123,7 +123,7 @@ Ein eigenes Design neben den Stammdaten braucht nur den Ordner; siehe
   Sprachdatei und in seiner `design.yaml` ein Eintrag unter `sprachen` und die Wörter
   unter `pruefung`. Deutsch bleibt, was sich an den Rechnungssteller richtet: Befunde,
   Meldungen, YAML-Schlüssel und -Werte.
-- **Währung** (ADR-0026): ein Eintrag in `Currency`. Ein Design, das sie setzt, nennt
+- **Währung** (ADR-0038): ein Eintrag in `Currency`. Ein Design, das sie setzt, nennt
   sie unter `waehrungen` in seiner `design.yaml` und hat ein `\zeichen…` in jeder
   Sprachdatei. Jedes andere Design lehnt eine Rechnung in ihr ab
   (`WAEHRUNG_NICHT_IM_DESIGN`, #625).
