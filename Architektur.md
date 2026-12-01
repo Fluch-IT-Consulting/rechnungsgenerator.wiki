@@ -32,7 +32,7 @@ rechnung.yaml + stammdaten.yaml
   auch die der YAML-Bibliothek.
 - **Gerechnet** wird in Kotlin, nie in der Vorlage. Geld ist `BigDecimal`: Einzelpreise
   als `Price`, Beträge als `Money`, und der einzige Übergang ist
-  `Price.roundToAmount()` (ADR-0042, ADR-0021).
+  `Price.roundToAmount()` (ADR-0042, ADR-0043).
 - **Geprüft** wird das fertig gerechnete Ergebnis, alle Befunde auf einmal
   (ADR-0004). Nur eine Rechnung ohne Abbruch wird eine `AcceptedInvoice`, und nur die
   lässt sich setzen (ADR-0007).
@@ -90,7 +90,7 @@ Rechnungsart oder Sprache muss so überall entscheiden, wo es auf sie ankommt
 - **In `grundlage.sty` gehört nur, was in einem anderen Design falsch wäre**, nicht was
   nur anders wäre (ADR-0022).
 - **Zahlen** kommen als `\betrag{8337.50}`, die Schreibweise wählt die Sprachdatei
-  (ADR-0021).
+  (ADR-0043).
 - **Ein Logo ist ein TikZ-Fragment.** Eine Bilddatei bräche PDF/A-1 (ADR-0012).
 - **Dieselbe Rechnungsdatei ergibt dasselbe PDF**, Byte für Byte. Was die Bytes
   bestimmt, gehört in `PdfSources` und geht in die Trailer-ID ein.
