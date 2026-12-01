@@ -32,7 +32,7 @@ rechnung.yaml + stammdaten.yaml
   auch die der YAML-Bibliothek.
 - **Gerechnet** wird in Kotlin, nie in der Vorlage. Geld ist `BigDecimal`: Einzelpreise
   als `Price`, Beträge als `Money`, und der einzige Übergang ist
-  `Price.roundToAmount()` (ADR-0017, ADR-0021).
+  `Price.roundToAmount()` (ADR-0042, ADR-0021).
 - **Geprüft** wird das fertig gerechnete Ergebnis, alle Befunde auf einmal
   (ADR-0004). Nur eine Rechnung ohne Abbruch wird eine `AcceptedInvoice`, und nur die
   lässt sich setzen (ADR-0007).
@@ -83,7 +83,7 @@ Rechnungsart oder Sprache muss so überall entscheiden, wo es auf sie ankommt
 ## Satz
 
 - **Der Renderer liefert Werte und Makroaufrufe, das Satzbild steht in der Vorlage**
-  (ADR-0041, ADR-0017). Jedes Design ist ein Ordner unter
+  (ADR-0041, ADR-0042). Jedes Design ist ein Ordner unter
   [`src/main/resources/designs/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/resources/designs):
   `design.yaml`, `vorlage.tex` und je Sprache eine Sprachdatei. Die gemeinsame
   `grundlage.sty` liegt in [`templates/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/resources/templates).
