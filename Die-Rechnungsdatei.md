@@ -187,7 +187,7 @@ Die Liste der Einheiten ist geschlossen, weil die E-Rechnung für jede einen Cod
 UN/ECE Rec. 20 verlangt. In der Datei steht eine Schreibweise je Einheit, auch bei der
 Menge 1: Das Blatt setzt dann von selbst die Einzahl, „1 Tag“.
 
-Ein Rabatt mindert den Betrag der Position, nicht den Einzelpreis (ADR-0013). Er steht
+Ein Rabatt mindert den Betrag der Position, nicht den Einzelpreis (ADR-0044). Er steht
 als Satz oder als Betrag da, nie als beides (`RABATT_DOPPELT`). Aus
 [`teilrechnung.yaml`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/test/resources/teilrechnung.yaml):
 
