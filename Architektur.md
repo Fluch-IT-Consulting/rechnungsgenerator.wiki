@@ -37,7 +37,7 @@ rechnung.yaml + stammdaten.yaml
   (ADR-0004). Nur eine Rechnung ohne Abbruch wird eine `AcceptedInvoice`, und nur die
   lässt sich setzen (ADR-0007).
 - **Gesetzt** wird mit LuaLaTeX über `ProcessRunner`, geprüft mit der eingebauten
-  Bibliothek von veraPDF (ADR-0014). Ans Ziel kommt nur ein gültiges PDF/A.
+  Bibliothek von veraPDF (ADR-0047). Ans Ziel kommt nur ein gültiges PDF/A.
 
 ## Pakete
 
@@ -63,7 +63,7 @@ core/             accepted → rules → calculation → model → localization 
 
 Ein Kommando importiert aus seinem Paket, der Strecke `pdf`, dem Rand und dem Kern, nie
 aus einem anderen Kommando. Rand und Strecke sind nach Art geschnitten, nicht nach
-Verbraucher (ADR-0029). Welche Importe erlaubt sind, hält
+Verbraucher (ADR-0049). Welche Importe erlaubt sind, hält
 `PackageStructureTest` fest; ein neues Paket kommt in seine Tabelle.
 
 Ein Unterkommando gibt es je Art von Ergebnis, nicht einen Schalter, der die Ausgabe
@@ -91,7 +91,7 @@ Rechnungsart oder Sprache muss so überall entscheiden, wo es auf sie ankommt
   nur anders wäre (ADR-0022).
 - **Zahlen** kommen als `\betrag{8337.50}`, die Schreibweise wählt die Sprachdatei
   (ADR-0043).
-- **Ein Logo ist ein TikZ-Fragment.** Eine Bilddatei bräche PDF/A-1 (ADR-0012).
+- **Ein Logo ist ein TikZ-Fragment.** Eine Bilddatei bräche PDF/A-1 (ADR-0046).
 - **Dieselbe Rechnungsdatei ergibt dasselbe PDF**, Byte für Byte. Was die Bytes
   bestimmt, gehört in `PdfSources` und geht in die Trailer-ID ein.
 

@@ -162,5 +162,5 @@ Zwei Fälle sind nur ein Hinweis auf stderr, und das XML kommt trotzdem:
 
 Eingebaut prüft die Bibliothek von veraPDF. Mit `--externe-pdfa-pruefung` prüft
 stattdessen das installierte Programm `verapdf` (Homebrew `verapdf`), etwa um das
-Urteil mit einer anderen Fassung zu vergleichen (ADR-0014). Der Schalter gehört zu
+Urteil mit einer anderen Fassung zu vergleichen (ADR-0047). Der Schalter gehört zu
 `erzeuge`, mit und ohne `--zugferd`; `xml` prüft immer eingebaut.

@@ -166,7 +166,7 @@ prag hat keine Akzentfarbe.
 ## Logo
 
 Ein Logo ist ein Stück LaTeX, das eine TikZ-Zeichnung als Makro definiert, keine
-Bilddatei: Eine Bilddatei per `\includegraphics` bräche PDF/A-1 (ADR-0012). Die
+Bilddatei: Eine Bilddatei per `\includegraphics` bräche PDF/A-1 (ADR-0046). Die
 Stammdaten nennen die Datei, ein relativer Pfad gilt ab dem Ordner der Stammdaten:
 
 ```yaml
