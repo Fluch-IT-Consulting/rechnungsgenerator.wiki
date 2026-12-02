@@ -3,8 +3,8 @@ entsteht als Kopie eines vorhandenen und gehört danach ganz dir: Es wächst nic
 seinem Vorbild mit.
 
 > **Experimentell.** Eigene Designs stehen auf Vertrag 0. Jede neue Fassung des
-> Programms darf sie brechen. Dann lehnt `erzeuge` das Design ab und nennt, was sich
-> seit seiner Version geändert hat.
+> Programms darf sie brechen, ohne dass die Nummer steigt. Dann lehnt `erzeuge` das
+> Design ab und nennt, was es nicht mehr kennt, etwa einen alten Schlüssel.
 
 Code: die Kommandos in
 [`design/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/design),
@@ -66,7 +66,7 @@ vertrag: 0
 sprachen: [de-DE, en-GB, en-US]
 waehrungen: [EUR, USD]
 pruefung:
-  zahlungsfrist-vor-schlusssatz: true
+  zahlungszielsatz-vor-schlusssatz: true
   woerter:
     de-DE:
       faelligkeit: Die Zahlung ist
@@ -120,7 +120,10 @@ LuaLaTeX läuft dabei ohne Shell-Escape: Eine Vorlage kann kein Programm aufrufe
 
 ## Nach einem Update
 
-Ändert eine neue Fassung, was ein Design voraussetzen darf, steigt die Version des
-Vertrags. `erzeuge` lehnt ein Design mit älterem `vertrag` dann ab und listet, was
-sich geändert hat. Nachgezogen wird von Hand: die Vorlage anpassen, `vertrag`
-anheben, mit `design pruefen` prüfen.
+Ändert eine neue Fassung, was ein Design voraussetzen darf, bleibt der Vertrag bei 0,
+solange eigene Designs experimentell sind. `erzeuge` lehnt ein altes Design dann an
+der Stelle ab, die es nicht mehr kennt: einen Schlüssel der `design.yaml` mit der
+Datei, einen Platzhalter der Vorlage mit Datei und Zeile. Nachgezogen wird von Hand:
+die Stelle anpassen, mit `design pruefen` prüfen. Steigt die Version eines Tages
+doch, listet `erzeuge` dazu, was sich seither geändert hat, und `vertrag` wird
+angehoben.

@@ -128,10 +128,10 @@ Ein eigenes Design neben den Stammdaten braucht nur den Ordner; siehe
   Sprachdatei. Jedes andere Design lehnt eine Rechnung in ihr ab
   (`WAEHRUNG_NICHT_IM_DESIGN`, #625).
 
-Beides ändert den Vertrag der Designs (#622), und `DesignContractTest` wird rot. Dann
-steigt `DesignContractVersions.CURRENT`, der neue Abdruck kommt unter
-`src/main/resources/vertrag/<Version>.txt`, und `vertrag` in jeder `design.yaml` zieht
-nach. Frühere Abdrücke bleiben, wie sie sind.
+Beides ändert den Vertrag der Designs (#622), und `DesignContractTest` wird rot.
+Solange eigene Designs experimentell sind, bleibt `DesignContractVersions.CURRENT` bei
+0: Der neue Abdruck ersetzt `src/main/resources/vertrag/0.txt`, und `vertrag` in den
+`design.yaml` bleibt (#670).
 
 ## Bauen und testen
 
