@@ -112,9 +112,12 @@ Ein eigenes Design wird dreimal geprüft:
    ```
 
    Das setzt elf mitgelieferte Beispielrechnungen im Design, jede Rechnungsart, mit
-   Skonto, über mehrere Seiten, in jeder Sprache und Währung des Designs, je als
-   PDF/A-1b und als E-Rechnung. Rechnungssteller ist eine erfundene Firma. Je
-   Beispiel steht eine Zeile auf stdout, die Befunde stehen gesammelt auf stderr.
+   Skonto, über mehrere Seiten, je als PDF/A-1b und als E-Rechnung. Ein Beispiel
+   ohne eigene Sprache setzt es in jeder Sprache des Designs, eines in einer
+   Währung, die das Design nicht nennt, gar nicht. Dazu kommt je Sprache eine
+   Zeichenprobe aller Währungen des Designs. Bei drei Sprachen dauert das einige
+   Minuten. Rechnungssteller ist eine erfundene Firma. Je Blatt steht eine Zeile
+   auf stdout, die Befunde stehen gesammelt auf stderr.
 
 LuaLaTeX läuft dabei ohne Shell-Escape: Eine Vorlage kann kein Programm aufrufen.
 
