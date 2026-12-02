@@ -117,7 +117,8 @@ Ein eigenes Design wird dreimal geprüft:
    Währung, die das Design nicht nennt, gar nicht. Dazu kommt je Sprache eine
    Zeichenprobe aller Währungen des Designs. Bei drei Sprachen dauert das einige
    Minuten. Rechnungssteller ist eine erfundene Firma. Je Blatt steht eine Zeile
-   auf stdout, die Befunde stehen gesammelt auf stderr.
+   auf stdout, die Befunde stehen gesammelt auf stderr. Bricht LuaLaTeX schon am
+   ersten Blatt einer Sprache ab, endet die Prüfung dort mit dieser einen Meldung.
 
 LuaLaTeX läuft dabei ohne Shell-Escape: Eine Vorlage kann kein Programm aufrufen.
 
