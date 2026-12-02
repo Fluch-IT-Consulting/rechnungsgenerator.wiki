@@ -56,7 +56,8 @@ Die Vorlage füllt derselbe Renderer wie bei den eingebauten Designs, mit densel
 Werten und Makros. Was eine Vorlage braucht, steht unter
 [Architektur](Architektur#ein-neues-design). Die Dateien unter `dateien/` liegen beim
 Satz neben der Vorlage. `grundlage.sty`, `sprache.tex` und `logo.*` sind vergeben,
-denn diese Namen belegt der Satz selbst.
+denn diese Namen belegt der Satz selbst, in jeder Schreibweise. Versteckte Dateien wie
+eine `.DS_Store` bleiben draußen.
 
 Das Manifest `design.yaml` sagt, was die Vorlage nicht verrät:
 
