@@ -82,7 +82,8 @@ pruefung:
   einer anderen Währung lehnt `WAEHRUNG_NICHT_IM_DESIGN` ab.
 - **`pruefung`** nennt die Beschriftungen, an denen die Prüfung erkennt, dass eine
   Pflichtangabe fehlt. Sie stehen so da, wie der Text aus dem PDF zurückkommt:
-  Versalien als Versalien.
+  Versalien als Versalien. Steht ein solches Wort in dem, was du selbst schreibst,
+  etwa in einer Position oder der Einleitung, zählt es dort nicht.
 
 ## Zeigen
 
