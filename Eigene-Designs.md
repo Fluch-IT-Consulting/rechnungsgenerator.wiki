@@ -35,7 +35,7 @@ design: mein-design
 ```
 
 Heißt ein eigenes Design wie ein eingebautes, gilt das eingebaute. Das eigene wird
-dann nicht geladen, und `erzeuge` warnt auf stderr.
+dann nicht geladen, und `erzeuge` und `design pruefen` warnen auf stderr.
 
 ## Was im Ordner liegt
 
