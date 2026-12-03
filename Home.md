@@ -13,6 +13,21 @@ Alle Beispiele sind erfunden. Sie stammen aus
 wo jede Datei unter Test steht; die Seiten zeigen Ausschnitte und verlinken die
 vollständige Datei.
 
+## Worum es geht
+
+Die Rechnungsdatei darf eine KI schreiben, der Skill [`rechnung`](Mit-Claude-Code)
+tut es im Gespräch. Danach läuft alles deterministisch: Das Programm rechnet,
+prüft die Rechnung gegen seine [Regeln](Meldungen), setzt sie und prüft PDF/A und
+das XML der E-Rechnung. Ein Fehler der KI kann damit nur in der YAML-Datei
+stehen, wo man ihn liest, nicht in Summe, Steuer oder Form. Die nächste Nummer
+nennt ein [Vergabeskript](Mit-Claude-Code#die-rechnungsnummer) in der Ablage,
+Nummernkreis und [Design](Designs) sind einstellbar.
+
+Gedacht ist das Programm für Selbstständige mit IT-Hintergrund, die ihre
+Rechnungen selbst schreiben. Eine Buchhaltung ersetzt es nicht: Zahlungen,
+Mahnungen und Buchungen bleiben dort. Es läuft auf dem Mac; mit einer KI ist es
+nur mit Claude Code erprobt.
+
 ## Anwendung
 
 - [Einrichten](Einrichten): die Wurzel `.rechnungsgenerator`, Stammdaten, Design,
