@@ -106,6 +106,7 @@ Die Stammdaten findet `erzeuge` über der Rechnungsdatei, siehe
 | `sprache` | nein | `de-DE` (Vorgabe), `en-GB` oder `en-US`, siehe [Sprachen und Währungen](Sprachen-und-Währungen) |
 | `waehrung` | nein | `EUR` (Vorgabe) oder eine andere Währung, ebenda |
 | `umrechnung` | nein | Kurs und Monat, wenn eine Fremdwährung Umsatzsteuer trägt, ebenda |
+| `design` | nein | nur, wenn es von den Stammdaten abweicht, siehe [Designs](Designs#ein-anderes-design-für-einen-kunden) |
 | `auftragsnummer` | nein | die eigene Nummer aus Angebot oder Auftragsbestätigung (BT-14) |
 | `einleitung` | nein | ein Satz über den Positionen, etwa der Anlass |
 | `zahlungsziel-tage` | nein | nur, wenn es von den Stammdaten abweicht; 0 heißt sofort fällig |

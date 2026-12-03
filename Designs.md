@@ -1,5 +1,6 @@
-Ein Design ist das Satzbild der Rechnung. Es gibt zwei, `helsinki` und `prag`, und die
-Stammdaten wählen eines für alle Rechnungen ihrer Wurzel. Daneben kann eine Wurzel
+Ein Design ist das Satzbild der Rechnung. Es gibt zwei, `helsinki` und `prag`. Die
+Stammdaten wählen eines für alle Rechnungen ihrer Wurzel, und eine Rechnungsdatei kann
+[davon abweichen](#ein-anderes-design-für-einen-kunden). Daneben kann eine Wurzel
 [eigene Designs](Eigene-Designs) haben, noch experimentell.
 
 ```yaml
@@ -15,8 +16,10 @@ Code: je Design ein Ordner in
 mit `design.yaml` (Sprachen und die Wörter, an denen die Pflichtangaben-Prüfung
 Lücken erkennt), `vorlage.tex` und je Sprache einer Sprachdatei,
 gefüllt vom Renderer in
-[`pdf/render/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/render).
-Die Entscheidungen stehen in ADR-0041 (Designs), ADR-0046 (Logo), ADR-0039
+[`pdf/render/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/render);
+welches gilt, entscheidet `OwnDesigns.chosen` in
+[`core/model/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/core/model).
+Die Entscheidungen stehen in ADR-0050 (Designs), ADR-0046 (Logo), ADR-0039
 (Folgeseiten), ADR-0040 (Protokoll des Satzes), ADR-0022 (Grundlage) und ADR-0024
 (Akzentfarbe).
 
@@ -50,6 +53,24 @@ Design.
 | Bankverbindung | als eigener Block und in der Fußzeile | in der dreispaltigen Fußzeile |
 | Akzentfarbe | der Titelbalken, wählbar | keine |
 | Logo | oben links, nur auf der ersten Seite | ebenso |
+
+## Ein anderes Design für einen Kunden
+
+Soll ein Kunde dauerhaft anders aussehen als die übrigen, nennt seine Rechnungsdatei
+das Design, oben neben `sprache` und `waehrung`:
+
+```yaml
+design: helsinki
+```
+
+Ohne den Schlüssel gilt das Design der Stammdaten. Die Wahl steht in der Datei und
+bleibt mit ihr liegen; einen Schalter an `erzeuge` gibt es nicht. Ein eigenes Design
+wählt die Rechnungsdatei genauso. Akzentfarbe und Logo bleiben in den Stammdaten und
+gelten für jedes Design.
+
+Ein unbekannter Name bricht ab und nennt die Datei, in der er steht: die
+Rechnungsdatei oder die Stammdaten. Ein unbrauchbares Design in den Stammdaten stört
+eine Rechnung nicht, die ein anderes wählt, und `abschlaege` liest gar keines.
 
 ## Akzentfarbe und Logo
 
