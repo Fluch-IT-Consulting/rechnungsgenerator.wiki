@@ -27,6 +27,8 @@ vollständige Datei.
   Fremdwährung und die Umrechnung der Umsatzsteuer
 - [E-Rechnung](E-Rechnung): `--zugferd` und das Kommando `xml`
 - [Designs](Designs): helsinki und prag
+- [Eigene Designs](Eigene-Designs): anlegen, als ZIP weitergeben, prüfen; noch
+  experimentell
 - [Meldungen](Meldungen): was abbricht, was nur ein Hinweis ist, und die Kennungen der
   Prüfungen
 - [Mit Claude Code](Mit-Claude-Code): der Skill `rechnung`
