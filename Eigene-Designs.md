@@ -121,6 +121,21 @@ als 50 MB ausgepackt.
 `design neu mein-design-2 --von mein-design` macht daraus einen Ordner, ohne
 `__MACOSX/` und den Ordner auf oberster Ebene.
 
+### Zum Ausprobieren: havana
+
+[`havana.zip`](https://raw.githubusercontent.com/wiki/Fluch-IT-Consulting/rechnungsgenerator/dateien/havana.zip)
+ist ein eigenes Design, entstanden als Kopie von helsinki: schlicht, schwarz-weiß,
+in der Schreibmaschinenschrift TeX Gyre Cursor, die TeX Live mitbringt. Es spricht
+Deutsch, britisches und amerikanisches Englisch und setzt jede Währung.
+
+Leg es unter `.rechnungsgenerator/designs/havana.zip` ab und wähle es mit
+`design: havana`, in den Stammdaten für alle Rechnungen oder in einer einzelnen
+Rechnungsdatei. `design liste` zeigt es dann neben helsinki und prag, und
+`design neu mein-design --von havana` macht daraus einen Ordner zum Weiterbauen.
+
+Geprüft ist es mit `design pruefen` unter 0.14.0. Eine spätere Fassung kann es
+ablehnen, siehe oben: Eigene Designs sind experimentell.
+
 ## Zeigen
 
 ```bash
