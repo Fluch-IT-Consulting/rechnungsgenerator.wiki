@@ -126,7 +126,11 @@ als 50 MB ausgepackt.
 [`havana.zip`](https://raw.githubusercontent.com/wiki/Fluch-IT-Consulting/rechnungsgenerator/dateien/havana.zip)
 ist ein eigenes Design, entstanden als Kopie von helsinki: schlicht, schwarz-weiß,
 in der Schreibmaschinenschrift TeX Gyre Cursor, die TeX Live mitbringt. Es spricht
-Deutsch, britisches und amerikanisches Englisch und setzt jede Währung.
+Deutsch, britisches und amerikanisches Englisch und setzt jede Währung. So sieht
+[`rechnung.yaml`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/test/resources/rechnung.yaml)
+darin aus, mit den Stammdaten aus den Tests:
+
+<p align="center"><img src="images/design-havana.png" alt="Rechnung R26-042 im Design havana" width="400"></p>
 
 Leg es unter `.rechnungsgenerator/designs/havana.zip` ab und wähle es mit
 `design: havana`, in den Stammdaten für alle Rechnungen oder in einer einzelnen
