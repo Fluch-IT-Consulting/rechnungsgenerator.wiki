@@ -54,6 +54,14 @@ Design.
 | Akzentfarbe | der Titelbalken, wählbar | keine |
 | Logo | oben links, nur auf der ersten Seite | ebenso |
 
+Wie ein eigenes Design aussehen kann, zeigt
+[havana](Eigene-Designs#zum-ausprobieren-havana): eine Kopie von helsinki,
+schwarz-weiß in einer Schreibmaschinenschrift. Es ist nicht eingebaut, sondern liegt
+als ZIP zum Herunterladen bei den eigenen Designs. Hier dieselbe Rechnung darin, mit
+den Stammdaten aus den Tests und deshalb ohne Logo:
+
+<p align="center"><img src="images/design-havana.png" alt="Rechnung R26-042 im eigenen Design havana" width="400"></p>
+
 ## Ein anderes Design für einen Kunden
 
 Soll ein Kunde dauerhaft anders aussehen als die übrigen, nennt seine Rechnungsdatei
