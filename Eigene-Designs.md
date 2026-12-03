@@ -9,7 +9,8 @@ seinem Vorbild mit.
 Code: die Kommandos in
 [`design/`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/tree/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/design),
 das Laden in
-[`OwnDesigns`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/core/model/OwnDesigns.kt)
+[`OwnDesigns`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/core/model/OwnDesigns.kt),
+[`DesignZip`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/core/model/DesignZip.kt)
 und
 [`DesignFolder`](https://github.com/Fluch-IT-Consulting/rechnungsgenerator/blob/main/src/main/kotlin/de/fluchitconsulting/rechnungsgenerator/pdf/render/DesignFolder.kt),
 die Prüfung der Pflichtangaben in
@@ -26,7 +27,8 @@ Das legt `.rechnungsgenerator/designs/mein-design/` neben den Stammdaten an, als
 Kopie von prag. Ohne `--von` ist helsinki das Vorbild; es kann auch ein eigenes
 Design sein. Der Name besteht aus Kleinbuchstaben, Ziffern, `-` und `_`. Der Name
 eines eingebauten Designs ist vergeben, und einen Ordner, den es schon gibt, ersetzt
-das Kommando nicht.
+das Kommando nicht. Neben einem [ZIP](#als-zip-weitergeben) gleichen Namens legt es
+keinen an.
 
 Gewählt wird das Design wie die eingebauten, in den Stammdaten:
 
@@ -86,14 +88,49 @@ pruefung:
   Versalien als Versalien. Steht ein solches Wort in dem, was du selbst schreibst,
   etwa in einer Position oder der Einleitung, zählt es dort nicht.
 
+## Als ZIP weitergeben
+
+Ein eigenes Design lässt sich als eine Datei weitergeben, als ZIP. Wer es bekommt,
+legt es unter `.rechnungsgenerator/designs/mein-design.zip` ab und wählt es wie einen
+Ordner mit `design: mein-design`. Auspacken muss er es nicht: `erzeuge` liest es bei
+jeder Rechnung direkt aus dem ZIP und prüft es wie einen Ordner.
+
+Packen geht im Finder mit „Komprimieren“ auf dem Ordner des Designs, oder mit
+
+```bash
+cd .rechnungsgenerator/designs && zip -r ~/mein-design.zip mein-design
+```
+
+Das ZIP gehört nicht neben seinen Ordner: Liegen Ordner und ZIP gleichen Namens in
+`designs/`, lehnt `erzeuge` das Design ab, bis eines von beiden weg ist. Der Finder
+legt das ZIP genau dorthin; schieb es heraus, bevor du die nächste Rechnung erzeugst.
+
+Im ZIP liegen die Dateien des Designs in der Wurzel oder in genau einem Ordner, der
+heißt wie das ZIP; so packen Finder und `zip -r`. `__MACOSX/` und versteckte Einträge
+bleiben draußen. Eine Meldung nennt eine Datei im ZIP so:
+
+```
+…/.rechnungsgenerator/designs/mein-design.zip: vorlage.tex, Zeile 12: …
+```
+
+Abgelehnt wird ein ZIP mit einem Eintrag, der hinauszeigt (`..` oder ein absoluter
+Pfad), mit einem symbolischen Link, mit einem verschlüsselten Eintrag oder mit mehr
+als 50 MB ausgepackt.
+
+Ändern lässt sich ein Design im ZIP nicht an Ort und Stelle.
+`design neu mein-design-2 --von mein-design` macht daraus einen Ordner, ohne
+`__MACOSX/` und den Ordner auf oberster Ebene.
+
 ## Zeigen
 
 ```bash
 rechnungsgenerator design liste
 ```
 
-zeigt die eingebauten Designs und die eigenen, je mit Sprachen und Währungen. Kann
-ein eigenes nicht geladen werden, sagt seine Zeile warum, etwa ein Fehler im Manifest.
+zeigt die eingebauten Designs und die eigenen, je mit Sprachen und Währungen. Hinter
+einem Design im ZIP steht seine Datei, etwa `(mein-design.zip)`. Kann ein eigenes
+nicht geladen werden, sagt seine Zeile warum, etwa ein Fehler im Manifest oder Ordner
+und ZIP gleichen Namens.
 
 ## Prüfen
 
