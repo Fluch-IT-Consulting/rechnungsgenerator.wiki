@@ -38,6 +38,9 @@ rechnung.yaml + stammdaten.yaml
   lässt sich setzen (ADR-0007).
 - **Gesetzt** wird mit LuaLaTeX über `ProcessRunner`, geprüft mit der eingebauten
   Bibliothek von veraPDF (ADR-0047). Ans Ziel kommt nur ein gültiges PDF/A.
+- **Signiert** wird, wenn die Stammdaten einen Schlüssel nennen, erst nach PDF/A-Prüfung
+  und Pflichtangaben-Netz; das signierte PDF prüft dieselbe Wahl des Prüfers noch einmal
+  (ADR-0051). Siehe [Signieren](Signieren).
 
 ## Pakete
 
@@ -56,6 +59,7 @@ setup/            einrichten – kennt aus dem Kern nur model
 xml/              xml – kennt den Kern gar nicht
 toolchain/        gemeinsamer Rand: ToolchainException, XmlParser
   process/        Adapter auf ein Programm hinter ProcessRunner
+  signing/        Schlüssel und Signierer des PDF
   validation/     Prüfer für PDF/A und das XML der E-Rechnung
 core/             accepted → rules → calculation → model → localization → values
                   Blätter ohne Projektimporte: text, serialization
@@ -93,7 +97,8 @@ Rechnungsart oder Sprache muss so überall entscheiden, wo es auf sie ankommt
   (ADR-0043).
 - **Ein Logo ist ein TikZ-Fragment.** Eine Bilddatei bräche PDF/A-1 (ADR-0046).
 - **Dieselbe Rechnungsdatei ergibt dasselbe PDF**, Byte für Byte. Was die Bytes
-  bestimmt, gehört in `PdfSources` und geht in die Trailer-ID ein.
+  bestimmt, gehört in `PdfSources` und geht in die Trailer-ID ein. Eine Signatur hängt
+  nur ein Update an; das PDF davor bleibt Byte für Byte dasselbe (ADR-0051).
 
 ### Ein neues Design
 

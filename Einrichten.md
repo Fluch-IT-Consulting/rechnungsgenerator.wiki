@@ -125,6 +125,7 @@ Null.
 | `design` | `helsinki` | das Satzbild, `helsinki` oder `prag`, siehe [Designs](Designs) |
 | `akzentfarbe` | `8D313A` | die Farbe des Titelbalkens in helsinki, siehe [unten](#akzentfarbe) |
 | `logo` | keines | ein Logo als TikZ-Fragment, siehe [unten](#logo) |
+| `signatur` | keine | der Schlüssel, mit dem `erzeuge` jede Rechnung signiert, siehe [Signieren](Signieren) |
 | `schlusssatz` | je Sprache ein Dank für die Zusammenarbeit | der Satz über der Grußformel; eine Rechnung ersetzt ihn mit `bemerkung` |
 
 Der Schlusssatz steht je Sprache der Rechnung da. Ein Schlüssel darf auch nur die

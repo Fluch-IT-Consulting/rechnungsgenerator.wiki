@@ -41,6 +41,7 @@ nur mit Claude Code erprobt.
 - [Sprachen und Währungen](Sprachen-und-Währungen): englische Rechnungen,
   Fremdwährung und die Umrechnung der Umsatzsteuer
 - [E-Rechnung](E-Rechnung): `--zugferd` und das Kommando `xml`
+- [Signieren](Signieren): eine Signatur über jede Rechnung; noch Unterbau
 - [Designs](Designs): helsinki und prag
 - [Eigene Designs](Eigene-Designs): anlegen, als ZIP weitergeben, prüfen; noch
   experimentell
